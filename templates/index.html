@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas Acessível</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<h1>Lista de Tarefas</h1>
+
+<!-- Formulário para adicionar uma nova tarefa -->
+<form method="POST" action="/adicionar">
+    <label for="titulo">Nova tarefa:</label>
+    <input type="text" id="titulo" name="titulo" required>
+    <button type="submit">Adicionar</button>
+</form>
+
+<!-- Lista de tarefas -->
+<ul>
+    {% for tarefa in tarefas %}
+        <li>
+            {% if tarefa.concluida %}
+                <span class="tarefa-concluida">{{ tarefa.titulo }}</span>
+            {% else %}
+                {{ tarefa.titulo }}
+            {% endif %}
+
+            <!-- Botão para alternar o status da tarefa -->
+            <form method="POST" action="/alternar/{{ tarefa.id }}" style="display:inline;">
+                <button>Concluir</button>
+            </form>
+
+            <!-- Botão para excluir a tarefa -->
+            <form method="POST" action="/deletar/{{ tarefa.id }}" style="display:inline;">
+                <button>Excluir</button>
+            </form>
+        </li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

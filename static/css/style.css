@@ -1,0 +1,29 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+form {
+    margin-bottom: 15px;
+}
+
+input, button {
+    padding: 6px;
+    margin-top: 5px;
+}
+
+/* Foco visível (acessibilidade WCAG) */
+input:focus, button:focus {
+    outline: 3px solid #0056b3;
+}
+
+/* Tarefa concluída */
+.tarefa-concluida {
+    text-decoration: line-through;
+    color: gray;
+}
